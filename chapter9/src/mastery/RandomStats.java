@@ -17,19 +17,19 @@ public class RandomStats
 		
 		//Create numberCounts and storeNum arrays
 		int[] numberCounts = new int[10];
-		int[] storeNum = new int[500];
+		int[] storeNums = new int[500];
 		
 		//Create a for loop that will generate a random number and add that number to the storeNum array as a new element
-		for(int addToList = 0; addToList < storeNum.length; addToList++)
+		for(int addToList = 0; addToList < storeNums.length; addToList++)
 		{
 			numGenerated = (int) (Math.random() * 10);
-			storeNum[addToList] = numGenerated;
+			storeNums[addToList] = numGenerated;
 		}
 		
 		//Create a for loop that will count how often each number appears
-		for(int number = 0; number < storeNum.length; number++)
+		for(int number = 0; number < storeNums.length; number++)
 		{
-			offset = storeNum[number];
+			offset = storeNums[number];
 			numberCounts[offset] += 1;
 		}
 		
