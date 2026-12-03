@@ -29,7 +29,7 @@ public class Analysis
 		//Declare variables and create a new DecimalFormat
 		final int FLAG = 99;
 		double numRange;
-		int maxNum, minNum, numMedian, userNum = 0, totalEntered = 0;
+		int maxNum, minNum, numMedian, userNum = 0, totalEntered = 0, totalValue = 0;
 		DecimalFormat df = new DecimalFormat("0.00");
 		
 		//Create the ArrayList that will hold all the numbers the user enters
@@ -58,76 +58,23 @@ public class Analysis
 			//Use an else if statement to check if the user entered a valid integer between 1 and 50
 			else if((userNum >= 1 || userNum <= 50) && FLAG != userNum)
 			{
-				//Add the number the user entered to the userNums ArrayList, and add to the total amount of numbers entered
+				//Add the number the user entered to the userNums ArrayList
 				userNums.add(userNum);
+				
+				//Add to the total value of all the numbers the user entered for average calculation
+				totalValue += userNum;
+				
+				//Increase the total amount of numbers entered by 1
 				totalEntered++;
-				
-				//Use an if statement to check if the user entered a number between 1 and 5
-				if((userNum >= 1 && userNum <= 5) && FLAG != userNum)
-				{
-					numCount[0] += 1;
-				}
-				
-				//Use an else if statement to check if the user entered a number between 6 and 10
-				else if((userNum >= 6 && userNum <= 10) && FLAG != userNum)
-				{
-					numCount[1] += 1;
-				}
-				
-				//Use an else if statement to check if the user entered a number between 11 and 15
-				else if((userNum >= 11 && userNum <= 15) && FLAG != userNum)
-				{
-					numCount[2] += 1;
-				}
-				
-				//Use an else if statement to check if the user entered a number between 16 and 20
-				else if((userNum >= 16 && userNum <= 20) && FLAG != userNum)
-				{
-					numCount[3] += 1;
-				}
-				
-				//Use an else if statement to check if the user entered a number between 21 and 25
-				else if((userNum >= 21 && userNum <= 25) && FLAG != userNum)
-				{
-					numCount[4] += 1;
-				}
-				
-				//Use an else if statement to check if the user entered a number between 26 and 30
-				else if((userNum >= 26 && userNum <= 30) && FLAG != userNum)
-				{
-					numCount[5] += 1;
-				}
-				
-				//Use an else if statement to check if the user entered a number between 31 and 35
-				else if((userNum >= 31 && userNum <= 35) && FLAG != userNum)
-				{
-					numCount[6] += 1;
-				}
-				
-				//Use an else if statement to check if the user entered a number between 36 and 40
-				else if((userNum >= 36 && userNum <= 40) && FLAG != userNum)
-				{
-					numCount[7] += 1;
-				}
-				
-				//Use an else if statement to check if the user entered a number between 41 and 45
-				else if((userNum >= 41 && userNum <= 45) && FLAG != userNum)
-				{
-					numCount[8] += 1;
-				}
-				
-				//Use an else if statement to check if the user entered a number between 46 and 50
-				else if((userNum >= 46 && userNum <= 50) && FLAG != userNum)
-				{
-				numCount[9] += 1;
-				}
 			}
 		}
 		
 		//After the user decides to quit calculate the average of all the numbers
-		
+		numRange = totalValue / 5;
+		System.out.println("total value of nums entered: " + totalValue);
 		System.out.println("Entered " + totalEntered + " total numbers");
 		System.out.println(userNums);
+		System.out.println("Range of all numbers: " + numRange);
 		System.out.println("1-5:" + numCount[0]);
 		System.out.println("6-10:" + numCount[1]);
 		System.out.println("11-15:" + numCount[2]);
