@@ -23,13 +23,67 @@ import java.util.Scanner;
 
 public class Analysis 
 {
+	
+	public static String rangeCheck(int num)
+	{
+		if(num >= 1 && num <= 5)
+		{
+			return("1-5");
+		}
+		
+		else if(num >= 6 && num <= 10)
+		{
+			return("6-10");
+		}
+		
+		else if(num >= 11 && num <= 15)
+		{
+			return("11-15");
+		}
+		
+		else if(num >= 16 && num <= 20)
+		{
+			return("16-20");
+		}
+		
+		else if(num >= 21 && num <= 25)
+		{
+			return("21-25");
+		}
+		
+		else if(num >= 26 && num <= 30)
+		{
+			return("26-30");
+		}
+		
+		else if(num >= 31 && num <= 35)
+		{
+			return("31-35");
+		}
+		
+		else if(num >= 36 && num <= 40)
+		{
+			return("36-40");
+		}
+		
+		else if(num >= 41 && num <= 45)
+		{
+			return("41-45");
+		}
+		
+		else
+		{
+			return("46-50");
+		}
+	}
 
 	public static void main(String[] args) 
 	{
 		//Declare variables and create a new DecimalFormat
 		final int FLAG = 99;
-		double numRange;
-		int maxNum, minNum, numMedian, userNum = 0, totalEntered = 0, totalValue = 0;
+		double allNumsAverage;
+		int offset, numRange, numMedian, maxNum = 0, minNum = 100, userNum = 0, totalEntered = 0, totalValue = 0;
+		String rangeReturn;
 		DecimalFormat df = new DecimalFormat("0.00");
 		
 		//Create the ArrayList that will hold all the numbers the user enters
@@ -69,22 +123,109 @@ public class Analysis
 			}
 		}
 		
+		//Find the biggest number
+		for(int num : userNums)
+		{
+			if(num > maxNum)
+			{
+				maxNum = num;
+			}
+		}
+		
+		//Find the smallest number
+		for(int num : userNums)
+		{
+			if(num < minNum)
+			{
+				minNum = num;
+			}
+		}
+		
+		//Calculate the range of all the numbers the user entered
+		numRange = maxNum - minNum;
+		
+		//Count how many times the numbers in each five-unit range appeared
+		for(int num = 0; num < userNums.size(); num++)
+		{
+			offset = userNums.get(num);
+			
+			rangeReturn = rangeCheck(offset);
+			
+			if(rangeReturn.equals("1-5"))
+			{
+				numCount[0] += 1;
+			}
+			
+			else if(rangeReturn.equals("6-10"))
+			{
+				numCount[1] += 1;
+			}
+			
+			else if(rangeReturn.equals("11-15"))
+			{
+				numCount[2] += 1;
+			}
+			
+			else if(rangeReturn.equals("16-20"))
+			{
+				numCount[3] += 1;
+			}
+			
+			else if(rangeReturn.equals("21-25"))
+			{
+				numCount[4] += 1;
+			}
+			
+			else if(rangeReturn.equals("26-30"))
+			{
+				numCount[5] += 1;
+			}
+			
+			else if(rangeReturn.equals("31-35"))
+			{
+				numCount[6] += 1;
+			}
+			
+			else if(rangeReturn.equals("36-40"))
+			{
+				numCount[7] += 1;
+			}
+			
+			else if(rangeReturn.equals("41-45"))
+			{
+				numCount[8] += 1;
+			}
+			
+			else
+			{
+				numCount[9] += 1;
+			}
+		}
+		
 		//After the user decides to quit calculate the average of all the numbers
-		numRange = totalValue / 5;
-		System.out.println("total value of nums entered: " + totalValue);
-		System.out.println("Entered " + totalEntered + " total numbers");
-		System.out.println(userNums);
-		System.out.println("Range of all numbers: " + numRange);
-		System.out.println("1-5:" + numCount[0]);
-		System.out.println("6-10:" + numCount[1]);
-		System.out.println("11-15:" + numCount[2]);
-		System.out.println("16-20:" + numCount[3]);
-		System.out.println("21-25:" + numCount[4]);
-		System.out.println("26-30:" + numCount[5]);
-		System.out.println("31-35:" + numCount[6]);
-		System.out.println("36-40:" + numCount[7]);
-		System.out.println("41-45:" + numCount[8]);
-		System.out.println("46-50:" + numCount[9]);
+		allNumsAverage = (double) totalValue / totalEntered;
+		
+		//Find the median
+		for(int num: userNums)
+		{
+			
+		}
+		
+		System.out.println("The average of the numbers entered are: " + df.format(allNumsAverage));
+		System.out.println("The maximum number entered is: " + maxNum);
+		System.out.println("Smallest number is: " + minNum);
+		System.out.println("The values have a range: " + numRange);
+		System.out.println("A histogram of the data appears like:");
+		System.out.println("1-5: " + numCount[0]);
+		System.out.println("6-10: " + numCount[1]);
+		System.out.println("11-15: " + numCount[2]);
+		System.out.println("16-20: " + numCount[3]);
+		System.out.println("21-25: " + numCount[4]);
+		System.out.println("26-30: " + numCount[5]);
+		System.out.println("31-35: " + numCount[6]);
+		System.out.println("36-40: " + numCount[7]);
+		System.out.println("41-45: " + numCount[8]);
+		System.out.println("46-50: " + numCount[9]);
 		
 
 	}
