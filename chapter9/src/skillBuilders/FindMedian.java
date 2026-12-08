@@ -35,15 +35,23 @@ public class FindMedian
 		}
 		
 		//Find the biggest number
-		for(int num : nums)
+		for(int num : countNums)
 		{
-			if(num > median)
+			if(num >= median)
 			{
 				median = num;
 			}
 		}
 		
-		
+		//Find and record the value of the median
+		for(int i = 0; i < countNums.length; i++)
+		{
+			if(countNums[i] == median)
+			{
+				median = i + 1;
+			}
+		}
+		System.out.println(median);
 
 	}
 
