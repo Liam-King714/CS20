@@ -1,6 +1,6 @@
 /*
 
-Program: Analysis.java         Last Date of this Revision: 12/10/2026
+Program: Analysis.java         Last Date of this Revision: 12/14/2026
 
 Purpose: Create an Analysis application that prompts the user for numbers in the range 1 through 50, terminated by a sentinel, then performs the following analysis on the numbers:
 		 - Determine the average number
