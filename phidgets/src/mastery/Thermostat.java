@@ -65,7 +65,7 @@ public class Thermostat
 				
 			}
 			
-			//Turn red or green LED on or off based off temperature
+			//Turn red or green LED on or off based off the temperature
 			
 			//Check if its been 10 seconds since the current and set temperatures were last outputted
 			if(outputTimer == 0)
