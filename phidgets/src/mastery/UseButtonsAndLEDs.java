@@ -11,13 +11,13 @@ public class UseButtonsAndLEDs
 		boolean redCheck = false, greenCheck = false;
 		int redCount = 0, greenCount = 0;
 		
-		//Create all inputs
+		//Create all inputs and outputs
 		DigitalInput redButton = new DigitalInput();
 		DigitalOutput redLED = new DigitalOutput();
 		DigitalInput greenButton = new DigitalInput();
 		DigitalOutput greenLED = new DigitalOutput();
 		
-		//Address all inputs
+		//Address all inputs and outputs
 		redButton.setHubPort(0);
 		redButton.setIsHubPortDevice(true);
 		redLED.setHubPort(1);

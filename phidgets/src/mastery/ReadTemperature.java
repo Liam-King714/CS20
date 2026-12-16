@@ -1,7 +1,6 @@
 package mastery;
 
 import java.text.DecimalFormat;
-
 import com.phidget22.*;
 
 public class ReadTemperature 
