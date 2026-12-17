@@ -24,7 +24,7 @@ public class Thermostat
 		gButton.setHubPort(5);
 		gButton.setIsHubPortDevice(true);
 		gLED.setHubPort(4);
-		gLED.setIsHubPortDevice(true);
+		gLED.setIsHubPortDevice(true);//
 		
 		tempSensor.open(1000);
 		rButton.open(1000);
