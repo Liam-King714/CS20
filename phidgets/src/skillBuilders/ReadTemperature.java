@@ -1,4 +1,4 @@
-package mastery;
+package skillBuilders;
 
 import java.text.DecimalFormat;
 import com.phidget22.*;
@@ -22,7 +22,7 @@ public class ReadTemperature
 		{
 			System.out.println("Temperature: " + temperatureSensor.getTemperature() + " °C" );
 			System.out.println("Temperature: " + df.format((temperatureSensor.getTemperature() * 1.8) + 32) + " °F" );
-			Thread.sleep(150);
+			Thread.sleep(250);
 		}
 
 	}

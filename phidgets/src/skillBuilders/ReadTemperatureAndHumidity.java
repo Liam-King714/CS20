@@ -1,4 +1,4 @@
-package mastery;
+package skillBuilders;
 
 import com.phidget22.*;
 
@@ -36,7 +36,7 @@ public class ReadTemperatureAndHumidity
 				System.out.println("Humidity is low.");
 			}
 			
-			Thread.sleep(150);
+			Thread.sleep(500);
 		}
 
 	}

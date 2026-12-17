@@ -1,4 +1,4 @@
-package mastery;
+package skillBuilders;
 
 import com.phidget22.*;
 
